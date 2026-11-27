@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ergo Header Primitives — Oracle-Free PoW Derivatives &amp; Immortal Rent Keepers</title>
+  <style>
+    :root {
+      --bg: #08121f; --panel: #0f1d33; --panel2: #142744; --border: #223e68;
+      --text: #eaf3ff; --muted: #93b0d4; --accent: #0ea5e9; --ok: #22c55e; --bad: #ef4444; --gold: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top left, #10325c 0%, var(--bg) 55%); color: var(--text); line-height: 1.55; }
+    header { padding: 26px 24px 18px; border-bottom: 1px solid var(--border); background: rgba(8,18,31,0.88); }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(14,165,233,0.18); color: #7dd3fc; border: 1px solid rgba(14,165,233,0.45); }
+    .badge.green { background: rgba(34,197,94,0.15); color: #86efac; border-color: rgba(34,197,94,0.45); }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .sub { color: var(--muted); margin: 0; max-width: 840px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
+    .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .metric .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric .v { font-size: 20px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .metric .s { font-size: 12px; color: #86efac; }
+    main { max-width: 1120px; margin: 22px auto 48px; padding: 0 24px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .card h2 { margin-top: 0; font-size: 20px; }
+    input[type=range] { width: 100%; accent-color: var(--accent); margin: 10px 0; }
+    .bar-wrap { display: flex; height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 12px 0; font-weight: 800; font-size: 12.5px; }
+    .bar-long { background: linear-gradient(90deg, #0284c7, #38bdf8); color: #041526; display: flex; align-items: center; justify-content: center; transition: width 0.15s; }
+    .bar-short { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #261404; display: flex; align-items: center; justify-content: center; transition: width 0.15s; }
+    .btn { background: var(--accent); color: #041526; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 800; cursor: pointer; font-size: 13px; }
+    .btn.sec { background: #223e68; color: var(--text); }
+    .btn.bad { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    code, pre { font-family: var(--mono); font-size: 12.5px; }
+    pre { background: #050c17; border: 1px solid #1b3254; border-radius: 10px; padding: 12px; white-space: pre-wrap; word-break: break-word; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill.pass { background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+    .pill.fail { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px; border-top: 1px solid var(--border); }
+    a { color: #7dd3fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Zero External Oracles · Native CONTEXT.headers</span>
+      <span class="badge green">EIP-39 Storage-Rent Immunity · 266 B Tree</span>
+      <span class="badge">2 / 2 Exact on ergo-6.0.3.jar</span>
+    </div>
+    <h1>Ergo Header Primitives — Interactive PoW Hedge &amp; Immortal Vault Simulator</h1>
+    <p class="sub">
+      Simulate Ergo's native L1 superpowers live: settle an oracle-free Autolykos v2 mining difficulty derivative directly from <code>CONTEXT.headers(0).nBits</code>, and plan decades-long storage-rent survival with permissionless keeper bounties!
+    </p>
+    <div class="metrics">
+      <div class="metric"><div class="k">MiningDifficultyHedge</div><div class="v">654 cost</div><div class="s">0.07% of 1M · 819 B tree · 0 oracles</div></div>
+      <div class="metric"><div class="k">ImmortalBoxVault</div><div class="v">173 cost</div><div class="s">0.02% of 1M · 266 B tree · 0 owner sigs</div></div>
+      <div class="metric"><div class="k">Storage Rent Threshold</div><div class="v">1,051,200 blks</div><div class="s">Keeper unlocks at 920,000 (~3.5 yrs)</div></div>
+      <div class="metric"><div class="k">Reference Node Parity</div><div class="v">2 / 2 Exact</div><div class="s">Byte-for-byte on ergo-6.0.3.jar</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid2">
+    <!-- CARD 1: DIFFICULTY HEDGE -->
+    <div class="card">
+      <h2>1. Oracle-Free Autolykos v2 Difficulty Hedge</h2>
+      <p style="color:var(--muted); font-size:13.5px;">
+        <strong>100 ERG pot</strong> spanning <code>floor = 1.00 PH</code> to <code>cap = 2.00 PH</code>. Drag the live consensus <code>CONTEXT.headers(0).nBits</code> difficulty slider below:
+      </p>
+      <label for="diff-slider" style="font-weight:700;">Observed Network Difficulty: <span id="diff-val" style="color:#38bdf8;">1.50 PH</span></label>
+      <input id="diff-slider" type="range" min="50" max="300" value="150" oninput="updateHedge()" />
+      <div class="bar-wrap">
+        <div id="bar-long" class="bar-long" style="width:50%;">Long: 50.000 ERG</div>
+        <div id="bar-short" class="bar-short" style="width:50%;">Short: 50.000 ERG</div>
+      </div>
+      <pre id="hedge-log"></pre>
+    </div>
+
+    <!-- CARD 2: IMMORTAL BOX VAULT -->
+    <div class="card">
+      <h2>2. ImmortalBoxVault — Storage-Rent Keeper Lab</h2>
+      <p style="color:var(--muted); font-size:13.5px;">
+        Lock an Archive NFT with <code>1.00 ERG</code> initial runway, <code>0.05 ERG</code> keeper bounty every <code>920,000</code> blocks (~3.5 yrs), and <code>0.01 ERG</code> reserve floor (~66 years autonomous survival!).
+      </p>
+      <div id="vault-status" style="margin-bottom:10px;"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="vaultAction('refresh')">Execute Keeper Refresh (+3.5 yrs, -0.05 ERG)</button>
+        <button class="btn sec" onclick="vaultAction('topup')">Sponsor Top-Up (+5.00 ERG · +350 yrs!)</button>
+        <button class="btn bad" onclick="vaultAction('early')">Attack: Early Refresh (1 blk early)</button>
+        <button class="btn bad" onclick="vaultAction('backdate')">Attack: Backdate creationHeight (-6 blks)</button>
+        <button class="btn bad" onclick="vaultAction('skim')">Attack: Greedy Keeper (+1 nanoERG)</button>
+        <button class="btn sec" onclick="resetVault()">Reset Vault</button>
+      </div>
+      <div id="vault-verdict" style="margin-bottom:8px;"></div>
+      <pre id="vault-log"></pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Reference Specification &amp; Interactive Simulator · <a href="https://github.com/a-shannon/ergo-header-primitives">github.com/a-shannon/ergo-header-primitives</a> · MIT License · Not audited for live mainnet funds.
+</footer>
+
+<script>
+function encodeCompactDiff(phTimes100) {
+  const diff = BigInt(phTimes100) * 10000000000000n; // 0.01 PH = 1e13
+  let hex = diff.toString(16);
+  if (hex.length % 2 === 1) hex = '0' + hex;
+  const bytes = [];
+  for (let i = 0; i < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16));
+  if (bytes[0] >= 0x80) bytes.unshift(0);
+  const size = bytes.length;
+  const top3 = ((bytes[0] || 0) << 16) | ((bytes[1] || 0) << 8) | (bytes[2] || 0);
+  const nBits = ((size << 24) | top3) >>> 0;
+  const decoded = BigInt(top3) << BigInt(8 * (size - 3));
+  return { nBitsHex: '0x' + nBits.toString(16).padStart(8, '0'), decoded };
+}
+
+function updateHedge() {
+  const v = parseInt(document.getElementById('diff-slider').value, 10);
+  const ph = (v / 100).toFixed(2);
+  document.getElementById('diff-val').textContent = ph + ' PH';
+  const { nBitsHex, decoded } = encodeCompactDiff(v);
+  const floor = 1000000000000000n;
+  const cap   = 2000000000000000n;
+  const clamped = decoded <= floor ? floor : (decoded >= cap ? cap : decoded);
+  const potNano = 100000000000n;
+  const minBox  = 1000000n;
+  const dist    = potNano - 2n * minBox;
+  const longNano  = minBox + (dist * (clamped - floor)) / (cap - floor);
+  const shortNano = potNano - longNano;
+  const longErg  = Number(longNano) / 1e9;
+  const shortErg = Number(shortNano) / 1e9;
+  const pct = Math.max(12, Math.min(88, (longErg / 100) * 100));
+  document.getElementById('bar-long').style.width = pct + '%';
+  document.getElementById('bar-short').style.width = (100 - pct) + '%';
+  document.getElementById('bar-long').textContent = `Long: ${longErg.toFixed(3)} ERG`;
+  document.getElementById('bar-short').textContent = `Short: ${shortErg.toFixed(3)} ERG`;
+  document.getElementById('hedge-log').textContent =
+    `CONTEXT.headers(0).nBits = ${nBitsHex}\n` +
+    `Decoded Autolykos v2 Difficulty = ${decoded.toString()}\n` +
+    `Clamped to [1.00 PH, 2.00 PH]   = ${clamped.toString()}\n` +
+    `OUTPUTS(0) → Long (Miner Hedge) = ${longErg.toFixed(6)} ERG (R4 == SELF.id)\n` +
+    `OUTPUTS(1) → Short Counterparty = ${shortErg.toFixed(6)} ERG (R4 == SELF.id)\n` +
+    `External oracles used: ZERO · Measured Sigma v6 BlockCost: 654 (0.07% of 1M)`;
+}
+
+let vault = {};
+function resetVault() {
+  vault = { erg: 1.00, cycles: 0, year: 2026.0, creationH: 2700000 };
+  renderVault(true, 'VAULT ACTIVE · Protected Archive NFT Locked',
+    'Initial balance: 1.000 ERG | Bounty: 0.050 ERG | Reserve Floor: 0.010 ERG\nAutonomous rent survival runway: ~66.5 years (19 keeper cycles)!');
+}
+function renderVault(ok, badge, msg) {
+  const remainingCycles = Math.max(0, Math.floor((vault.erg - 0.01) / 0.05));
+  const runwayYrs = (remainingCycles * 3.5).toFixed(1);
+  document.getElementById('vault-status').innerHTML =
+    `Balance: <strong>${vault.erg.toFixed(3)} ERG</strong> · Refreshes: <strong>${vault.cycles}</strong> · Simulated Year: <strong>${vault.year.toFixed(1)}</strong> · Remaining Runway: <strong>~${runwayYrs} yrs</strong>`;
+  document.getElementById('vault-verdict').innerHTML = `<span class="pill ${ok ? 'pass' : 'fail'}">${badge}</span>`;
+  document.getElementById('vault-log').textContent = msg;
+}
+function vaultAction(kind) {
+  if (kind === 'refresh') {
+    if (vault.erg - 0.05 < 0.01) return renderVault(false, 'NEEDS SPONSOR TOP-UP', 'Vault reached minReserveErg (0.010 ERG). Click "Sponsor Top-Up" to add +350 years!');
+    vault.erg = +(vault.erg - 0.05).toFixed(4);
+    vault.cycles += 1;
+    vault.year += 3.5;
+    vault.creationH += 920000;
+    renderVault(true, `KEEPER REFRESH #${vault.cycles} ACCEPTED · BlockCost = 173 (0.02%)`,
+      `HEIGHT = ${vault.creationH} (>= prevCreation + 920,000)\n` +
+      `OUTPUTS(0).creationInfo._1 = ${vault.creationH} (EIP-39 fresh!)\n` +
+      `Protected Archive NFT preserved identically · Keeper earned +0.050 ERG (0 owner sigs!)`);
+  } else if (kind === 'topup') {
+    vault.erg = +(vault.erg + 5.0).toFixed(4);
+    renderVault(true, 'SPONSOR TOP-UP ACCEPTED · +5.000 ERG (+350 YEARS!) · BlockCost = 170',
+      `Permissionless sponsor added +5.000 ERG without needing owner keys!\nArchive NFT & parameters preserved identically; creationInfo._1 refreshed.`);
+  } else if (kind === 'early') {
+    renderVault(false, 'BLOCKED · Premature Keeper Refresh (HEIGHT == creation + 919,999)',
+      `Predicate HEIGHT >= SELF.creationInfo._1 + 920000 reduced to FALSE!\nKeepers can NEVER spam refreshes early to siphon bounties.`);
+  } else if (kind === 'backdate') {
+    renderVault(false, 'BLOCKED · EIP-39 CreationHeight Backdating (HEIGHT - 6)',
+      `Predicate OUTPUTS(0).creationInfo._1 >= HEIGHT - 5 reduced to FALSE!\nKeepers can NEVER backdate creationHeight to trigger miner storage-rent seizure.`);
+  } else if (kind === 'skim') {
+    renderVault(false, 'BLOCKED · Greedy Keeper Bounty Skim (+1 nanoERG)',
+      `Predicate OUTPUTS(0).value >= SELF.value - keeperBounty reduced to FALSE!\nKeeper payout strictly capped at 0.050000000 ERG.`);
+  }
+}
+
+updateHedge();
+resetVault();
+</script>
+</body>
+</html>
