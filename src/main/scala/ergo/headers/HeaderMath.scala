@@ -16,7 +16,7 @@ object HeaderMath {
   val StorageRentPeriodBlocks: Int   = 1_051_200
   /** Default keeper refresh eligibility window: 3.5 years = 920,000 blocks (leaves ~6 months buffer). */
   val DefaultKeeperRefreshAge: Int   = 920_000
-  /** EIP-39 anti-backdating creationHeight tolerance (5 blocks). */
+  /** Application-level creation-height freshness lag tolerance (5 blocks; distinct from EIP-39 txMonotonicHeight, which permits stale creationHeight == SELF.creationHeight). */
   val MaxCreationHeightLag: Int      = 5
   val MinBoxErg: Long                = 1_000_000L
 
@@ -25,9 +25,10 @@ object HeaderMath {
 
   /**
     * Decode Ergo `Header.nBits` (unsigned 32-bit compact encoding) into exact 256-bit `requiredDifficulty`.
-    * Rejects negative sign bit (`0x00800000`), zero mantissa, and exponent out of `[3, 32]`.
+    * Rejects out-of-u32-range inputs, negative sign bit (`0x00800000`), zero mantissa, and exponent out of `[3, 32]`.
     */
   def decodeDifficulty(nBits: Long): Option[BigInt] = {
+    if (nBits < 0L || nBits > 0xffffffffL) return None
     val exp      = ((nBits >>> 24) & 0xffL).toInt
     val mantissa = nBits & 0x007fffffL
     val negBit   = (nBits & 0x00800000L) != 0L

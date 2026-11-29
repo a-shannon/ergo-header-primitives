@@ -50,18 +50,18 @@
   <div class="wrap">
     <div class="badges">
       <span class="badge">Zero External Oracles · Native CONTEXT.headers</span>
-      <span class="badge green">EIP-39 Storage-Rent Immunity · 266 B Tree</span>
-      <span class="badge">2 / 2 Exact on ergo-6.0.3.jar</span>
+      <span class="badge green">Application-Fresh Rent Immunity · 600 B Tree</span>
+      <span class="badge">Sigma v6 (6.0.3) · 0 AST Errors</span>
     </div>
     <h1>Ergo Header Primitives — Interactive PoW Hedge &amp; Immortal Vault Simulator</h1>
     <p class="sub">
       Simulate Ergo's native L1 superpowers live: settle an oracle-free Autolykos v2 mining difficulty derivative directly from <code>CONTEXT.headers(0).nBits</code>, and plan decades-long storage-rent survival with permissionless keeper bounties!
     </p>
     <div class="metrics">
-      <div class="metric"><div class="k">MiningDifficultyHedge</div><div class="v">654 cost</div><div class="s">0.07% of 1M · 819 B tree · 0 oracles</div></div>
-      <div class="metric"><div class="k">ImmortalBoxVault</div><div class="v">173 cost</div><div class="s">0.02% of 1M · 266 B tree · 0 owner sigs</div></div>
+      <div class="metric"><div class="k">MiningDifficultyHedge</div><div class="v">723 cost</div><div class="s">0.07% of 1M · 973 B tree · 1,114 B box</div></div>
+      <div class="metric"><div class="k">ImmortalBoxVault</div><div class="v">358 cost</div><div class="s">0.04% of 1M · 600 B tree · 728 B box</div></div>
       <div class="metric"><div class="k">Storage Rent Threshold</div><div class="v">1,051,200 blks</div><div class="s">Keeper unlocks at 920,000 (~3.5 yrs)</div></div>
-      <div class="metric"><div class="k">Reference Node Parity</div><div class="v">2 / 2 Exact</div><div class="s">Byte-for-byte on ergo-6.0.3.jar</div></div>
+      <div class="metric"><div class="k">8-Gate Security Audit</div><div class="v">0 AST Errors</div><div class="s">All bounds, freshness &amp; co-spend guards</div></div>
     </div>
   </div>
 </header>
@@ -149,7 +149,7 @@ function updateHedge() {
     `Clamped to [1.00 PH, 2.00 PH]   = ${clamped.toString()}\n` +
     `OUTPUTS(0) → Long (Miner Hedge) = ${longErg.toFixed(6)} ERG (R4 == SELF.id)\n` +
     `OUTPUTS(1) → Short Counterparty = ${shortErg.toFixed(6)} ERG (R4 == SELF.id)\n` +
-    `External oracles used: ZERO · Measured Sigma v6 BlockCost: 654 (0.07% of 1M)`;
+    `External oracles used: ZERO · Measured Sigma v6 BlockCost: 723 (0.07% of 1M)`;
 }
 
 let vault = {};
@@ -173,20 +173,20 @@ function vaultAction(kind) {
     vault.cycles += 1;
     vault.year += 3.5;
     vault.creationH += 920000;
-    renderVault(true, `KEEPER REFRESH #${vault.cycles} ACCEPTED · BlockCost = 173 (0.02%)`,
+    renderVault(true, `KEEPER REFRESH #${vault.cycles} ACCEPTED · BlockCost = 358 (0.04%)`,
       `HEIGHT = ${vault.creationH} (>= prevCreation + 920,000)\n` +
-      `OUTPUTS(0).creationInfo._1 = ${vault.creationH} (EIP-39 fresh!)\n` +
-      `Protected Archive NFT preserved identically · Keeper earned +0.050 ERG (0 owner sigs!)`);
+      `OUTPUTS(0).creationInfo._1 = ${vault.creationH} (within app freshness window [HEIGHT - 5, HEIGHT]!)\n` +
+      `Protected Archive NFT preserved identically · Keeper earned +0.050 ERG (solo tx, 0 owner sigs!)`);
   } else if (kind === 'topup') {
     vault.erg = +(vault.erg + 5.0).toFixed(4);
-    renderVault(true, 'SPONSOR TOP-UP ACCEPTED · +5.000 ERG (+350 YEARS!) · BlockCost = 170',
-      `Permissionless sponsor added +5.000 ERG without needing owner keys!\nArchive NFT & parameters preserved identically; creationInfo._1 refreshed.`);
+    renderVault(true, 'SPONSOR TOP-UP ACCEPTED · +5.000 ERG (+350 YEARS!) · BlockCost = 385',
+      `Permissionless P2PK sponsor added +5.000 ERG without needing owner keys!\nArchive NFT & parameters preserved identically; creationInfo._1 refreshed (P2S co-spends blocked).`);
   } else if (kind === 'early') {
     renderVault(false, 'BLOCKED · Premature Keeper Refresh (HEIGHT == creation + 919,999)',
       `Predicate HEIGHT >= SELF.creationInfo._1 + 920000 reduced to FALSE!\nKeepers can NEVER spam refreshes early to siphon bounties.`);
   } else if (kind === 'backdate') {
-    renderVault(false, 'BLOCKED · EIP-39 CreationHeight Backdating (HEIGHT - 6)',
-      `Predicate OUTPUTS(0).creationInfo._1 >= HEIGHT - 5 reduced to FALSE!\nKeepers can NEVER backdate creationHeight to trigger miner storage-rent seizure.`);
+    renderVault(false, 'BLOCKED · Stale / Backdated creationHeight (HEIGHT - 6 or SELF.creationHeight)',
+      `Predicate HEIGHT - 5 <= OUTPUTS(0).creationInfo._1 <= HEIGHT reduced to FALSE!\nBlocks BOTH EIP-39-legal stale refreshes (== SELF.creationHeight) and future heights (> HEIGHT).`);
   } else if (kind === 'skim') {
     renderVault(false, 'BLOCKED · Greedy Keeper Bounty Skim (+1 nanoERG)',
       `Predicate OUTPUTS(0).value >= SELF.value - keeperBounty reduced to FALSE!\nKeeper payout strictly capped at 0.050000000 ERG.`);

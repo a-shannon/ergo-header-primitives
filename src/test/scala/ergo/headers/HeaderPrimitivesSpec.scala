@@ -260,7 +260,7 @@ class HeaderPrimitivesSpec extends AnyFlatSpec with Matchers {
       val greedySucc = new ErgoBoxCandidate(initErg - keeperBounty - 1L, tree, hRefresh, Colls.fromItems(tok(ArchiveNft)), vaultBox.additionalRegisters)
       assertRejected(verifySpend(vaultBox, IndexedSeq(greedySucc, new ErgoBoxCandidate(keeperBounty + 1L, keeperTree, hRefresh)), hRefresh), "Greedy keeper excess bounty")
 
-      // NEGATIVE 3: Malicious keeper backdates creationInfo._1 by 6 blocks (EIP-39 violation!) -> REJECTED!
+      // NEGATIVE 3: Malicious keeper backdates creationInfo._1 by 6 blocks (application-level freshness check!) -> REJECTED!
       val backdatedSucc = new ErgoBoxCandidate(initErg - keeperBounty, tree, hRefresh - 6, Colls.fromItems(tok(ArchiveNft)), vaultBox.additionalRegisters)
       assertRejected(verifySpend(vaultBox, IndexedSeq(backdatedSucc, keeperPay), hRefresh), "Backdated creationHeight > 5 blocks")
 

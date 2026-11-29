@@ -32,7 +32,9 @@ object HeaderPrimitivesApp {
       HeaderPrimitivesContracts.compileV6(HeaderPrimitivesContracts.ImmortalBoxVaultScript)
 
     println(f"  [MiningDifficultyHedge] ErgoTree = ${hedgeBytes.length}%4d B | Mainnet P2S: ${HeaderPrimitivesContracts.p2sAddress(hedgeTree, mainnet = true).take(28)}...")
+    println(s"    ErgoTreeHex: ${Base16.encode(hedgeBytes)}")
     println(f"  [ImmortalBoxVault     ] ErgoTree = ${immBytes.length}%4d B | Mainnet P2S: ${HeaderPrimitivesContracts.p2sAddress(immTree, mainnet = true).take(28)}...")
+    println(s"    ErgoTreeHex: ${Base16.encode(immBytes)}")
 
     val floor = BigInt("1000000000000000") // 1.0 PH
     val cap   = BigInt("2000000000000000") // 2.0 PH
